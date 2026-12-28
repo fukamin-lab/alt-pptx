@@ -1,0 +1,268 @@
+# 全アプリ共通の日本語の訳語表
+# 列（タブ区切り）: 文脈、英語、日本語
+# 改行は \n、タブは \t、\ は \\ と書く。{name} の差し込み名は英語と日本語で同じにする。
+# 末尾の … は両方に付ける。同じ（文脈、英語）は1回だけ。この表にない語は英語で表示される。
+#
+# 訳は alt-xlsx の ja.rs と同じ。2つ以上のアプリで使い、訳が分かれない語だけを置く。
+# 訳が分かれる語は review.tsv を見る。
+
+@id	language.name	日本語
+	Clipboard	クリップボード
+	Styles	スタイル
+	Editing	編集
+	Illustrations	図
+	Links	リンク
+	Pens	ペン
+	Convert	変換
+	Proofing	文章校正
+	Protect	保護
+	Window	ウィンドウ
+	Tools	ツール
+	Chart Layouts	グラフのレイアウト
+	Layout	レイアウト
+	Navigation	ナビゲーション
+	On	オン
+	Off	オフ
+	Diagram	図解
+	Decorative Text	装飾文字
+	Paste	貼り付け
+	Paste Formatting	書式の貼り付け
+	Paste Special…	形式を選択して貼り付け…
+	Format Painter (double-click to keep it on)	書式のコピー/貼り付け (ダブルクリックで固定)
+	Strikethrough	取り消し線
+	Underline	下線
+	Increase Font Size	フォントの拡大
+	Decrease Font Size	フォントの縮小
+	Merge Cells	セルの結合
+	Font Color	フォントの色
+	Borders	罫線
+	Left	左
+	Right	右
+	Center	中央
+	Insert	挿入
+	Delete	削除
+	Clear	クリア
+	Clear All	すべてクリア
+	Find…	検索…
+	Replace…	置換…
+	Pictures	画像
+	Shapes	図形
+	Icons	アイコン
+	Comment	コメント
+	Link	リンク
+	Equation	数式
+	Edit Text	テキストの編集
+	Header & Footer	ヘッダーとフッター
+	Eraser	消しゴム
+	Themes	テーマ
+	Margins	余白
+	Size	サイズ
+	Portrait	縦
+	Landscape	横
+	Automatic	自動
+	Sort	並べ替え
+	Filter	フィルター
+	Ungroup	グループ解除
+	Spelling	スペルチェック
+	Previous	前へ
+	Next	次へ
+	Previous Comment	前のコメント
+	Next Comment	次のコメント
+	Comments	コメント
+	Font Size	フォント サイズ
+	Headings	見出し
+	Zoom	ズーム
+	Dark Mode	ダーク モード
+	Animations	アニメーション
+	System	システム
+	Light	ライト
+	Dark	ダーク
+	Interface language	表示言語
+	Interface size	表示サイズ
+	Auto	自動
+	Share	共有
+	Home	ホーム
+	Draw	描画
+	Data	データ
+	Review	レビュー
+	Automate	自動化
+	Chart Design	グラフ デザイン
+	Edit	編集
+	Point	ポイント
+	Calculate	計算
+	Date	日付
+	Percentage	パーセンテージ
+	Print	印刷
+	(none)	(なし)
+	Footer	フッター
+	Current Time	現在の時刻
+	File Name	ファイル名
+	Ruler	ルーラー
+	File	ファイル
+	Open	開く
+	Info	情報
+	Save As	名前を付けて保存
+	Export	エクスポート
+	Minimize	最小化
+	Maximize	最大化
+	Close	閉じる
+	Options	オプション
+	Recent	最近使ったアイテム
+	Modified	更新日時
+	Not available	利用できません
+	{n} min ago	{n} 分前
+	{n} h ago	{n} 時間前
+	Browse…	参照…
+	Not saved yet	まだ保存されていません
+	Location	場所
+	Properties	プロパティ
+	Title	タイトル
+	Subject	件名
+	Author	作成者
+	Company	会社名
+	Keywords	キーワード
+	Description	説明
+	Save as type	ファイルの種類
+	Download	ダウンロード
+	Page Setup…	ページ設定…
+	Page {page} of {pages}	{page} / {pages} ページ
+	Previous page	前のページ
+	Next page	次のページ
+	Change File Type	ファイルの種類の変更
+	Show	表示
+	OK	OK
+	Cancel	キャンセル
+	Don't Save	保存しない
+	Open…	開く…
+	Select a chart first.	先にグラフを選択してください。
+	Text Box	テキスト ボックス
+	Password	パスワード
+	Paste Special	形式を選択して貼り付け
+	New Comment	新しいコメント
+	Find and Replace	検索と置換
+	Accessibility	アクセシビリティ
+	Save a Copy	コピーを保存
+	Name:	名前:
+	All	すべて
+	Subtract	減算
+	Multiply	乗算
+	Divide	除算
+	Rows	行
+	Type	種類
+	Tab	タブ
+	Interpolation	補間
+	Average	平均
+	Median	中央値
+	Chart	グラフ
+	Magnification	倍率
+	List	リスト
+	Stop	停止
+	Warning	警告
+	Select	選択
+	Contributors	貢献者
+	Models	モデル
+	Version {version}	バージョン {version}
+	Join the ArtCraft Discord	ArtCraft Discord に参加
+	Alignment	配置
+	Font	フォント
+	Border	罫線
+	Category:	分類:
+	Justify	両端揃え
+	Top	上
+	Bottom	下
+	Bold	太字
+	Italic	斜体
+	None	なし
+	Superscript	上付き
+	Subscript	下付き
+	Color:	色:
+	Locked	ロック
+	Hidden	非表示
+	Date & Time	日付/時刻
+	Compatibility	互換性
+	Web	Web
+	Find	検索
+	Replace	置換
+	Find Next	次を検索
+	Move Up	上へ移動
+	Move Down	下へ移動
+	Edit…	編集…
+	Name	名前
+	Value	値
+	Histogram	ヒストグラム
+	Remove	削除
+	Add to Dictionary	辞書に追加
+	Change	変更
+	Change All	すべて変更
+	Align Left	左揃え
+	Align Right	右揃え
+	Change Chart Type	グラフの種類の変更
+	Check Accessibility	アクセシビリティ チェック
+	Copy	コピー
+	Cut	切り取り
+	Delete Comment	コメントの削除
+	Delete…	削除…
+	Dismiss	閉じる
+	Down	下へ
+	Insert…	挿入…
+	Link…	リンク…
+	Redo	やり直し
+	Search commands	コマンドの検索
+	Undo	元に戻す
+	Up	上へ
+	Zoom In	拡大
+	Zoom Out	縮小
+	Zoom…	ズーム…
+	Product Information	製品情報
+	Version	バージョン
+	Duplicate	複製
+	No Color	色なし
+	Rename	名前の変更
+	Minimum	最小値
+	Maximum	最大値
+	Midpoint	中間
+	Repeat	繰り返し
+	Details	詳細
+	{name} options	{name} のオプション
+	Advanced	詳細設定
+	Check for Updates…	更新プログラムの確認…
+	Command Palette	コマンド パレット
+	Continue	続行
+	Ink to Shape	インクを図形に変換
+	Select Objects	オブジェクトの選択
+	Settings	設定
+	Show Comments	コメントの表示
+	Bring Forward	前面へ移動
+	Create	作成
+	Description:	説明
+	Message:	メッセージ
+	Options…	オプション…
+	Orientation:	方向
+	Preview	プレビュー
+	Reverse the order	順序を逆にする
+	Send Backward	背面へ移動
+	Shape:	形状
+	Text:	テキスト
+	Copies	部数
+	Grayscale	グレースケール
+	Printer	プリンター
+	Refresh	更新
+	Save As…	名前を付けて保存…
+	Print…	印刷…
+	No Fill	塗りつぶしなし
+	Blue	青
+	Green	緑
+	Red	赤
+	Orange	オレンジ
+	Light Blue	水色
+	Purple	紫
+	Output	出力
+	Percent	パーセント
+	Rectangle	四角形
+	Rounded Rectangle	角丸四角形
+	Oval	楕円
+	Triangle	三角形
+	Arrow	矢印
+	Search	検索
+	Apply	適用
+	Recent Colors	最近使用した色

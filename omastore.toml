@@ -1,0 +1,3 @@
+kind = "app"
+categories = ["Office"]
+icon = "assets/app-icon/hicolor/256x256/apps/io.github.fukaminlab.altpptx.png"

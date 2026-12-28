@@ -1,0 +1,18 @@
+[package]
+name = "alt-pptx-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Alt-Pptx document model: presentations, masters, layouts, slides, shapes, text, themes, transitions, animations"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-drawingml = { workspace = true }
+alt-pptx-geom = { workspace = true }
+alt-pptx-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+unicode-segmentation = { workspace = true }

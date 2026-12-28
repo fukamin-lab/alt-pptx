@@ -1,0 +1,22 @@
+[package]
+name = "alt-pptx-ppt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Alt-Pptx legacy PowerPoint 97-2003 (.ppt/.pot/.pps) import, written from the public [MS-PPT], [MS-ODRAW] and [MS-CFB] Open Specifications"
+
+[lints]
+workspace = true
+
+[dependencies]
+alt-pptx-model = { workspace = true }
+alt-pptx-geom = { workspace = true }
+alt-pptx-color = { workspace = true }
+miniz_oxide = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+alt-pptx-engine = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }

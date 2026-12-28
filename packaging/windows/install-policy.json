@@ -1,0 +1,81 @@
+{
+  "id": "alt-pptx",
+  "name": "Alt-Pptx",
+  "upgradeCode": "F7B12B23-5186-4030-A6BE-6BE9DEE48443",
+  "sources": [
+    "alt-pptx.wxs"
+  ],
+  "icon": "assets/app-icon/alt-pptx.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "alt-pptx-cli.exe",
+    "alt-pptx.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe",
+      "FriendlyAppName",
+      "Alt-Pptx"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe\\shell\\open\\command",
+      "",
+      "\"[#AltPptxExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe\\SupportedTypes",
+      ".deckcraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe\\SupportedTypes",
+      ".pptx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe\\SupportedTypes",
+      ".potx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\alt-pptx.exe\\SupportedTypes",
+      ".ppsx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pptx\\OpenWithProgids",
+      "AltPptx.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.potx\\OpenWithProgids",
+      "AltPptx.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ppsx\\OpenWithProgids",
+      "AltPptx.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\alt-pptx.exe",
+      "",
+      "[#AltPptxExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}

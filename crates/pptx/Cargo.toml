@@ -1,0 +1,29 @@
+[package]
+name = "alt-pptx-pptx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Alt-Pptx PPTX: Office Open XML (PresentationML/DrawingML) import and export, written from the public ECMA-376 standard"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-pptx.workspace = true
+craft-opc.workspace = true
+craft-xml.workspace = true
+craft-cfb.workspace = true
+craft-drawingml.workspace = true
+alt-pptx-model = { workspace = true }
+alt-pptx-geom = { workspace = true }
+alt-pptx-color = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+alt-pptx-engine = { workspace = true }
+serde_json = { workspace = true }
+alt-pptx-color = { workspace = true }
+alt-pptx-geom = { workspace = true }
+image = { workspace = true }
+quick-xml = { workspace = true }
+zip = { workspace = true }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Alt-Pptx slide icon</title>
+  <desc>A widescreen slide with a heading, a rectangle and a circle on an orange tile.</desc>
+  <defs>
+    <linearGradient id="field" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#F58B36"/>
+      <stop offset="1" stop-color="#B44016"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#field)"/>
+  <rect x="96" y="124" width="320" height="288" rx="34" fill="#4C271D" opacity=".28"/>
+  <rect x="96" y="112" width="320" height="288" rx="34" fill="#FFF6E9"/>
+  <rect x="133" y="156" width="233" height="25" rx="12" fill="#923D22"/>
+  <rect x="133" y="199" width="154" height="14" rx="7" fill="#D37C58"/>
+  <rect x="133" y="253" width="124" height="106" rx="15" fill="#FABF83"/>
+  <circle cx="324" cy="306" r="52" fill="#D65C2C"/>
+</svg>
