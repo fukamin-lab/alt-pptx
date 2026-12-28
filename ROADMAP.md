@@ -83,7 +83,7 @@ EMF/SVG pictures, the data-loss and startup-crash bugs (#60, #40, #59) and the b
 | Localization | ~15% | 45–80 + native review | [docs/localization-parity.md](docs/localization-parity.md) |
 | Performance (unmeasured) | ~55% | 10–20 | [docs/hardware-parity.md](docs/hardware-parity.md#performance) |
 | Stability | ~60% | 10–20 | [docs/gaps.md](docs/gaps.md#stability) |
-| Platforms | ~80% | 5–10 | [Downloads in README](README.md#downloads) |
+| Platforms | ~80% | 5–10 | [Windows build and checks](docs/windows-reproduction.md) |
 | Ecosystem (templates; add-ins out of scope) | ~25% | 10–20 | [docs/gaps.md](docs/gaps.md#ecosystem) |
 | AI features | ~10% | 20–40 | [docs/gaps.md](docs/gaps.md#ai-features) |
 | Automation ✱ (CLI, control channel, MCP) | ahead | 0 | [docs/mcp.md](docs/mcp.md) |

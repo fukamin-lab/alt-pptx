@@ -1,6 +1,6 @@
 # Hosting Alt-Pptx for the web
 
-`alt-pptx-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
+`alt-pptx-web-<version>.zip` (built with `packaging/web/package.sh`) holds a
 static site in `alt-pptx-web-<version>/`:
 
 | File | What it is |

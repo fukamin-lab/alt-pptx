@@ -1,191 +1,84 @@
 # Alt-Pptx
 
-<img src="assets/app-icon/hicolor/128x128/apps/io.github.fukaminlab.altpptx.png" width="96" height="96" alt="Alt-Pptx icon">
+<img src="assets/app-icon/hicolor/128x128/apps/io.github.fukaminlab.altpptx.png" width="80" height="80" alt="Alt-Pptx">
 
-Alt-Pptx is an independent fork of [DeckCraft](https://github.com/storytold/deckcraft), originally developed by the DeckCraft contributors and the ArtCraft team. It is a Rust presentation editor with an interactive desktop app, a CLI, and an MCP server. It opens and saves PPTX and native `.deckcraft` presentations.
+Alt-Pptx は、スライドの作成、編集、発表、書き出しができる Rust 製のプレゼンテーションアプリです。デスクトップで PPTX を編集でき、CLI で複数のスライドをまとめて画像にできます。
 
-- [Build and run](#getting-started)
-- [CLI and MCP](#agents-cli-and-mcp)
-- [License and credits](#license-and-credits)
+現在は開発版で、Windows 用の配布は保留中です。既存の資料を試すときはコピーを使い、保存後にレイアウトやフォントを確認してください。
 
-The [official product page](https://getartcraft.com/apps/deckcraft), [issues](https://github.com/storytold/deckcraft/issues), [upstream releases](https://github.com/storytold/deckcraft/releases), and [ArtCraft Discord](https://discord.gg/artcraft) refer to upstream DeckCraft. See also the [ArtCraft home page](https://getartcraft.com/) and [app directory](https://getartcraft.com/apps). This fork disables in-app updates and upstream publishing jobs.
+## スライドを作って発表する
 
-## What works today
+1. アプリを起動し、ホームで「空白のプレゼンテーション」かテンプレートを選びます。手元の資料は「ファイル」→「開く」で読み込みます。
+2. 「ホーム」→「新しいスライド」でページを追加します。「レイアウト」で見出しや本文の配置を選び、枠内に文字を入力します。
+3. 「挿入」で画像、図形、表、グラフを追加します。話す内容は画面下部の「ノート」に書き込めます。
+4. 「画面切り替え」でページ間の効果を選び、右上の「発表」で現在のスライドから再生します。
+5. 「ファイル」→「名前を付けて保存」で編集用の資料を残します。配布用の PDF や画像は「エクスポート」で作成します。
 
-Alt-Pptx is in alpha, heading for beta (see the [roadmap](ROADMAP.md)).
-Today it can:
+日本語表示に切り替えるには「ファイル」→「オプション」から表示言語に「日本語」を選びます。設定は次回の起動時にも使われます。一部の項目は英語で表示されます。
 
-- **Make decks**: slide masters and eleven layouts with placeholders that inherit position and
-  formatting, eight original themes with colour and font schemes, sections, notes, comments,
-  headers and footers, custom slide sizes.
-- **Draw**: 150+ preset shapes with adjust handles, connectors that stay glued to shapes, freeform,
-  curve and scribble tools, merge shapes (union, combine, fragment, intersect, subtract), gradient,
-  picture and pattern fills, outlines with dashes and arrowheads, shadows, glow, soft edges and
-  reflections.
-- **Write**: in-place text editing with full font and paragraph formatting, bullets and numbering,
-  columns, autofit, vertical text, fields and hyperlinks.
-- **Add content**: pictures with crop and corrections, tables with styles, charts, SmartArt basics,
-  audio and video (MP3, AAC, FLAC, ALAC, Ogg, Opus, WAV, AIFF; H.264, HEVC, VP9, AV1).
-- **Present**: transitions (including Morph), entrance/emphasis/exit and motion-path animations,
-  by-paragraph builds, full-screen slide show, presenter view, pen, rehearse timings, media playback.
-- **Exchange files**: open and save .pptx presentations, open PowerPoint 97–2003 .ppt/.pot/.pps files (import only: Save asks for a new name), export PDF (slides, notes pages, handouts
-  with selectable text), PNG/JPEG, an animated GIF of the deck and outlines. Unsaved work is kept by AutoRecover.
-- **Automate**: 200+ commands with undo, all scriptable from the CLI, a JSON control channel and an
-  MCP server for AI agents.
-
-<table>
-  <tr>
-    <td width="50%"><img alt="A selected shape with the Shape Format tab" src="docs/images/shape-format.png"><br><sub>Shape Format contextual tab and selection handles</sub></td>
-    <td width="50%"><img alt="The Format Shape pane editing a gradient fill" src="docs/images/format-pane.png"><br><sub>Format Shape pane: gradient type, direction and stops</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img alt="Slide Sorter view with transitions under each slide" src="docs/images/slide-sorter.png"><br><sub>Slide Sorter with each slide's transition</sub></td>
-    <td width="50%"><img alt="Upstream DeckCraft in dark mode showing a chart slide" src="docs/images/dark-mode.png"><br><sub>Dark mode, with a native chart</sub></td>
-  </tr>
-</table>
-
-<p align="center">
-  <img alt="All eight slides of the Northern Lights sample deck" src="docs/images/sample-deck.png" width="900"><br>
-  <sub>The built-in sample deck, rendered by <code>alt-pptx-cli render --sample --all</code></sub>
-</p>
-
-## Getting started
-
-PDF export uses the shared `craft-pdf` writer with import features disabled. See
-[`crates/pdf/README.md`](crates/pdf/README.md) for the dependency and validation requirements.
-
-```sh
-cd src-tree
-cargo run --release -p alt-pptx-cli -- render --sample --all --scale 1 out/
-```
-
-On Linux, the build also needs the ALSA headers for slide-show sound: `alsa-lib-devel` on Fedora,
-`libasound2-dev` on Debian and Ubuntu, `alsa-lib` on Arch. Without them it stops at `alsa-sys`.
-
-Fonts come from [craft-fonts](https://github.com/storytold/craft-fonts): clone it next to this repo
-(`../craft-fonts`) and local builds pick it up automatically; without it Alt-Pptx uses your system
-fonts.
-
-The [upstream releases](https://github.com/storytold/deckcraft/releases) distribute DeckCraft. Build Alt-Pptx from this checkout using the commands above.
-
-### Logs
-
-The desktop app writes its `log` records to standard error and to `logs/alt-pptx.log` in the
-settings directory, beside `ui.json` and `prefs.json` (Linux `~/.config/alt-pptx/logs/`, or
-`$XDG_CONFIG_HOME/alt-pptx/logs/`; macOS `~/Library/Application Support/Alt-Pptx/logs/`; Windows
-`%APPDATA%\Alt-Pptx\logs\`). A start from a desktop menu or the Dock has no terminal, so this file
-is what to attach to a bug report: the crash guard's panic report, a failed crash-recovery save,
-Parts skipped on import and audio output problems land there. Each launch moves the
-previous log to `alt-pptx.1.log` (and that one to `alt-pptx.2.log`), so the log of a run that
-crashed survives the next start. The file stops growing at 16 MiB. `--version` writes no file.
-
-| Variable | Effect |
+| 用途 | 形式 |
 |---|---|
-| `RUST_LOG` | Log levels for standard error and the log file. Default: `info` for Alt-Pptx's own crates, `warn` for everything else. env_logger-style directives replace that, e.g. `RUST_LOG=debug`, `RUST_LOG=warn,alt_pptx_pptx=trace` or `RUST_LOG=info,wgpu_core=warn`; a directive ending in `*` covers every target starting with it (`alt-pptx*=debug`). |
+| 開いて編集・保存 | PowerPoint（`.pptx`）、専用形式（`.deckcraft`） |
+| 旧形式の読み込み | `.ppt`、`.pot`、`.pps`。保存には別の名前と形式を選びます |
+| 書き出し | PDF、PNG、JPEG、アニメーション GIF、テキスト、Markdown |
 
-The logger is `apps/alt-pptx/src/logging.rs`; the realtime audio callback does not log. The web
-app logs to the browser console instead.
+## Windows でビルドする
 
-## Agents, CLI and MCP
+Git、Rust 1.95 以上の MSVC 版、Visual Studio Build Tools の C++ ビルドツールと Windows SDK を用意します。以下は PowerShell 用です。初回は依存パッケージとフォントを取得します。
 
-Every action in Alt-Pptx is a command with a stable id, so people, scripts and AI agents use the
-same verbs:
-
-```sh
-alt-pptx-cli commands format.          # list commands
-alt-pptx-cli run --sample --cmd 'slide.new={"layout":"titleOnly","title":"Hello"}' --save hello.deckcraft
-alt-pptx-cli mcp                       # MCP server over stdio (headless)
-alt-pptx-cli mcp --connect 7990 --control-token-file PATH   # drive the running app with its token file
-alt-pptx-cli mcp --automation-read-root DIR --automation-write-root DIR   # confine the headless agent to folders
+```powershell
+git clone https://github.com/fukamin-lab/alt-pptx.git
+cd alt-pptx
+git clone https://github.com/storytold/craft-fonts.git ../craft-fonts
+git -C ../craft-fonts checkout --detach 37827adc41fd165f9a9234ac40f94dbad353aa69
+$env:CRAFT_FONTS_DIR = (Resolve-Path ../craft-fonts).Path
+$env:CRAFT_FONTS_REQUIRED = "1"
+$env:ALT_PPTX_REQUIRE_WINRES = "1"
+$env:CARGO_TARGET_DIR = Join-Path $PWD "target"
+cargo build --release --locked -j 4 -p alt-pptx -p alt-pptx-cli
+.\target\release\alt-pptx.exe --sample
 ```
 
-## Roadmap
+`--sample` を外すと通常起動します。日本語の辞書は本体に含まれます。上のビルドでは BIZ UDPGothic と Inter などのフォントも同梱します。すでに `../craft-fonts` がある場合は、新たにクローンせず、指定の版を別の作業用フォルダーに用意して `CRAFT_FONTS_DIR` にそのパスを設定してください。
 
-Alt-Pptx is in **alpha**. It covers **84% of the features tracked in [`docs/target-app-parity.md`](docs/target-app-parity.md) by breadth** (92% of the core
-ones, measured) and is about **55% ready for real work across all tracked capabilities** (estimated).
-See [ROADMAP.md](ROADMAP.md) for the stage, numbers by dimension and what's next,
-[docs/target-app-parity.md](docs/target-app-parity.md) for the full assessment,
-[docs/gaps.md](docs/gaps.md) for every known shortfall and
-[docs/parity-checklist.md](docs/parity-checklist.md) for the feature-by-feature checklist.
+Linux でのビルドには音声用の ALSA 開発ヘッダーも必要です。Debian・Ubuntu では `libasound2-dev`、Fedora では `alsa-lib-devel` が該当します。
 
-## Nightly builds (not released yet)
+## CLI で資料を変換する
 
-Alt-Pptx has a separate **Alt-Pptx Nightly** channel for Launcher-managed nightly builds beside
-the stable app: its own application ID, package identity, data folder, taskbar entry and window
-class, so it never reads or writes stable Alt-Pptx's settings, recovery autosaves, logs, user
-dictionary or single window state. The Nightly app is started only by ArtCraft Launcher
-(`--launch-profile nightly-v1 --profile-root <dir> -- <files>`); the profile root is validated and
-fenced against every stable data and install folder, so a Nightly window cannot fall back to
-stable state. Nightly is managed by the Launcher and does not self-update.
+リポジトリのルートで次の例を実行すると、サンプルの全ページが `out` に連番の PNG として保存されます。続いて同じ資料を PPTX に書き出し、ページ情報を確認して PDF に変換します。
 
-On Linux, the plain nightly `.tar.gz` starts through the canonical shared launcher template
-(`packaging/linux/nightly-launch.sh`, rendered from `craft-common-actions`'s
-`scripts/nightly-launcher.sh.in`): `alt-pptx` starts `alt-pptx-bin` beside it on the nightly-v1
-profile under the Nightly package identity. The distro formats keep their own launcher
-(`packaging/linux/nightly-package-launch.sh`) and their own profile folder; the AppImage, the deb/rpm
-package, the Flatpak and the Arch handoff all pass `--launch-profile nightly-v1 --profile-root <dir>
--- <files>` to the GUI, so an unpacked or distro-installed copy is isolated without the Launcher.
+```powershell
+$cli = ".\target\release\alt-pptx-cli.exe"
+& $cli render --sample --all --scale 1 out
+& $cli run --sample --export sample.pptx
+& $cli info sample.pptx
+& $cli convert sample.pptx sample.pdf
+```
 
-The channel's packaging lives in `packaging/nightly-common.sh`, `packaging/{linux,macos,windows}/nightly*`
-and `.github/workflows/nightly*.yml`. The producer and signer workflows are registered and can be
-dispatched by the reviewed release managers only; there is no schedule or automatic dispatch yet.
-Read [`docs/nightly-release-preparation.md`](docs/nightly-release-preparation.md) before the first
-supervised run. The channel is compiled with `ALT_PPTX_BUILD_CHANNEL=nightly-v1`, which also
-selects the deeper-background icons recorded in
-[`assets/app-icon/nightly-provenance.json`](assets/app-icon/nightly-provenance.json).
+特定のページだけを画像にするには `& $cli render sample.pptx --slide 0 first.png` を使います。先頭ページの番号は 0 です。編集コマンドは `& $cli commands` で一覧表示し、`& $cli describe shape.insert` で引数を確認できます。
 
-## Upstream DeckCraft downloads
+## MCP で操作する
 
-For DeckCraft installers and package archives, see the [latest upstream release](https://github.com/storytold/deckcraft/releases/latest) or the [release history](https://github.com/storytold/deckcraft/releases).
+MCP クライアントに CLI の実行ファイルを登録し、読み込み用と書き込み用に既存のフォルダーをそれぞれ指定します。次の例はアプリのウィンドウを開かず、標準入出力で要求を待ちます。
 
-## The Crafting Apps
+```powershell
+New-Item -ItemType Directory -Force ./input, ./output | Out-Null
+& $cli mcp --automation-read-root (Resolve-Path ./input).Path --automation-write-root (Resolve-Path ./output).Path
+```
 
-Alt-Pptx is one of the **Crafting Apps**: free, open-source creative tools from the
-[ArtCraft](https://getartcraft.com/) team, each written from scratch in Rust and each able to
-stand on its own.
+両方の指定が必要です。Windows で大文字・小文字を区別するフォルダーのアクセス制限にテスト失敗があるため、機密資料を含まない専用の作業場所で試してください。
 
-| | App | What it's for | Code | Learn more |
-|:-:|---|---|---|---|
-| | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
-| | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
-| | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
-| | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
-| | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
-| | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
-| | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
-| | **FigCraft** | Interface design and prototyping | [GitHub](https://github.com/storytold/figcraft) | [Website](https://getartcraft.com/apps/figcraft) |
-| | **WordCraft** | Word processing and documents | [GitHub](https://github.com/storytold/wordcraft) | [Website](https://getartcraft.com/apps/wordcraft) |
-| | **SoundCraft** | Audio recording and editing | [GitHub](https://github.com/storytold/soundcraft) | [Website](https://getartcraft.com/apps/soundcraft) |
-| | **DeckCraft** | Presentations and slide decks | [GitHub](https://github.com/storytold/deckcraft) | [Website](https://getartcraft.com/apps/deckcraft) |
-| | **CADCraft** | Computer-aided design | [GitHub](https://github.com/storytold/cadcraft) | [Website](https://getartcraft.com/apps/cadcraft) |
-| | **GridCraft** | Spreadsheets and data | [GitHub](https://github.com/storytold/gridcraft) | [Website](https://getartcraft.com/apps/gridcraft) |
-| | **TextureCraft** | 3D texture painting | [GitHub](https://github.com/storytold/texturecraft) | [Website](https://getartcraft.com/apps/texturecraft) |
-| | **Craft Anything** | See how any software works, then build your own | [GitHub](https://github.com/storytold/craft-anything) | [Website](https://getartcraft.com/apps/craft-anything) |
-| <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | Parametric 3D CAD by Tangency Labs (community app) | [GitHub](https://github.com/tangency-labs/solidcraft) | |
+## 開発と検証
 
-And [**ArtCraft**](https://getartcraft.com/) itself, our AI image and video studio for artists who want real control.
+- [Windows のテスト手順](docs/windows-reproduction.md)
+- [MCP のクライアント設定とツール一覧](docs/mcp.md)
+- [デスクトップの制御プロトコル](docs/control-protocol.md)
+- [PDF の出力と検査](crates/pdf/README.md)
+- [構成と処理の流れ](docs/architecture.md)
 
-<br>
+### ログの確認
 
-<p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
-</p>
-
-<h3 align="center">Come make things with us</h3>
-
-<p align="center">
-  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
-  set type, and people still figuring out what they like to make. Share what you're working on,
-  ask for help, tell us what's broken, or tell us what you wish these tools could do.
-  Whatever your medium and however long you've been at it, you're welcome here.
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
-  <a href="https://getartcraft.com/">getartcraft.com</a> ·
-  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
-  <a href="https://getartcraft.com/apps/deckcraft">DeckCraft</a>
-</p>
+Windows では %APPDATA%\Alt-Pptx\logs\alt-pptx.log に起動や読み込みの記録が残ります。直前の起動のログは同じ場所の alt-pptx.1.log です。不具合を報告するときは、ファイル名や個人情報を取り除き、再現手順と該当部分だけを共有してください。
 
 ## License and credits
 
@@ -203,6 +96,4 @@ ArtCraft Team and are not covered by this license. They may be used only unmodif
 part of this repository and Alt-Pptx, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
 Forks and modified versions must remove them.
 
-<p align="center">
-  <sub>Based on Alt-Pptx by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
-</p>
+Alt-Pptx is based on [DeckCraft](https://github.com/storytold/deckcraft) by the DeckCraft contributors and the ArtCraft team.
