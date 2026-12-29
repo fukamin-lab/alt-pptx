@@ -137,7 +137,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
             }
         });
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             Button::command("app.changePictureDialog").icon(Icon::ChangePicture.id()).label(tl!("Change Picture")).show(ui);
             Button::command("picture.reset").icon(Icon::ResetPicture.id()).label(tl!("Reset Picture")).show(ui);
             let opener = Button::new(tl!("Compress Pictures"))

@@ -151,7 +151,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("timing", tl!("Timing"), Icon::Duration.id().into()), |ui| {
         // Duration, On Mouse Click and After stand in three rows, as the old ribbon stacked them.
-        Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref()));
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| timing(app, ui, cur.as_ref()));
     });
     row.group(RibbonGroup::new("apply", tl!("Apply To All"), Icon::ApplyToAll.id().into()), |ui| {
         Button::command("transition.applyAll").label(tl!("Apply\nTo All")).icon(Icon::ApplyToAll.id()).arrangement(Arrangement::Stacked).show(ui);

@@ -99,10 +99,16 @@ fn contextual(app: &SlideApp) -> Vec<&'static str> {
 const DIAGRAM_TAB_ID: &str = "SmartArt Design";
 
 fn tab_label(id: &str) -> &str {
-    if id == DIAGRAM_TAB_ID { "Diagram Design" } else { id }
+    match id {
+        DIAGRAM_TAB_ID => "Diagram Design",
+        "Design" => "Page Layout",
+        "Layout" => "Table Layout",
+        "Playback" => "Media Playback",
+        _ => id,
+    }
 }
 
-const TABS: [&str; 10] = ["Home", "Insert", "Draw", "Design", "Transitions", "Animations", "Slide Show", "Record", "Review", "View"];
+const TABS: [&str; 10] = ["Home", "Insert", "Draw", "Design", "Transitions", "Animations", "Review", "View", "Slide Show", "Record"];
 
 /// A ribbon tab's stable identity, independent of its displayed words.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -298,6 +304,7 @@ mod height_tests {
             let home = ribbon(&h);
             let tabs: Vec<_> =
                 tab_entries(h.state()).into_iter().filter_map(|entry| if let TabKey::Tab(id) = entry.key { Some(id) } else { None }).collect();
+            assert_eq!(&tabs[..10], &["Home", "Insert", "Draw", "Design", "Transitions", "Animations", "Review", "View", "Slide Show", "Record"]);
             assert!(tabs.len() > 10, "the standard tabs and the selection's contextual tabs");
             for id in tabs {
                 h.state_mut().ui.tab = id.into();
@@ -305,6 +312,10 @@ mod height_tests {
                 let shown = ribbon(&h);
                 assert_eq!((shown.top(), shown.bottom()), (home.top(), home.bottom()), "{id} keeps Home's ribbon height");
             }
+            h.state_mut().session.execute("edit.deselect", &json!({})).unwrap();
+            h.run_steps(3);
+            assert_eq!(h.state().ui.tab, "Home");
+            assert!(tab_entries(h.state()).iter().all(|entry| !entry.contextual));
             // The master views' own tabs, whose placeholder groups stack the most check boxes.
             for (view, tab) in [("view.slideMaster", "Slide Master"), ("view.handoutMaster", "Handout Master"), ("view.notesMaster", "Notes Master")]
             {

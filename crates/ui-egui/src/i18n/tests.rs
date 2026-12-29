@@ -151,14 +151,14 @@ fn switching_to_german_translates_the_interface_and_back() {
     h.get_by_role_and_label(Role::Tab, "Einfügen").click();
     h.run_steps(3);
     assert_eq!(h.state().ui.tab, "Insert", "the tab id stays English");
-    // Insert › New Slide names its arrow part through the catalog's `{name} options`.
-    h.get_by_role_and_label(Role::Button, "Optionen für Neue Folie");
+    assert!(h.query_by_role_and_label(Role::Button, "Optionen für Neue Folie").is_none());
     h.state_mut().run("view.tab", json!({"tab": "Home"})).unwrap();
     h.run_steps(3);
     h.get_by_role_and_label(Role::Button, "Neue Folie");
+    h.get_by_role_and_label(Role::Button, "Optionen für Neue Folie");
     h.get_by_role_and_label(Role::Tab, "Datei");
     // A string the catalog lacks shows in English.
-    h.get_by_role_and_label(Role::Tab, "Design");
+    h.get_by_role_and_label(Role::Tab, "Page Layout");
 
     h.state_mut().run("app.language", json!({"language": "en"})).unwrap();
     h.run_steps(3);

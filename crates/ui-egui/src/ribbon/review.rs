@@ -58,7 +58,7 @@ pub(crate) fn review(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(tl!("New Comment"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             let params = match app.ui.comment_focus {
                 Some((slide, index)) if app.session.active().is_some_and(|d| d.selection.slide == slide) => json!({"slide": slide, "index": index}),
                 _ => json!({}),

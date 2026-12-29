@@ -15,17 +15,12 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
     let text = app.session.active().map(|doc| doc.title().to_string()).unwrap_or_else(|| "Alt-Pptx".into());
     let dirty = app.session.active().is_some_and(|doc| doc.is_dirty());
     let title = if dirty { Title::unsaved(text).mark(UnsavedMark::Edited) } else { Title::new(text) };
-    let dark = app.ui.brightness == crate::state::Brightness::Dark;
-    let mut switch_appearance = false;
     // The bar under the OS frame still carries the document's title, centred.
     TitleBar::new().title_when_native().show_titled(
         ui,
         title,
         |ui, _| super::qat::bar(app, ui),
         |ui, _| {
-            // The icon names the appearance, so the button rests flat in both, as the old title bar's did: no on plate.
-            switch_appearance =
-                IconButton::new(if dark { Icon::Sparkle } else { Icon::Palette }.id()).label(tl!("Light/Dark appearance")).show(ui).clicked();
             ToggleButton::command(CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})))
                 .label(tl!("Comments"))
                 .icon(Icon::CommentsBubble.id())
@@ -39,7 +34,4 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
             }
         },
     );
-    if switch_appearance {
-        let _ = app.run("view.dark", json!({}));
-    }
 }

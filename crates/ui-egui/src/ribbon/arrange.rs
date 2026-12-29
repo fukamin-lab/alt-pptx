@@ -141,7 +141,7 @@ pub(crate) fn arrange_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Menu::new(crate::i18n::fmt(tl!("{name} options"), &[("name", tl!("Align"))]))
             .opened_by(&align.response, Trigger::Click)
             .show(ui, |ui, cx| align_menu(app, ui, cx));
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             // The arrow follows its entries: Ungroup stays reachable while Group is disabled for one selected group.
             for (id, label, icon, options) in
                 [("arrange.group", "Group", Icon::Group, GROUP.as_slice()), ("arrange.rotateRight", "Rotate", Icon::Rotate, ROTATE.as_slice())]
@@ -175,7 +175,7 @@ pub(crate) fn size_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     };
     let lengths = LengthUnits::new(UnitKind::Points, shown, 72.0);
     row.group(RibbonGroup::new("size", tl!("Size"), IconSpec::from(Icon::SlideSize.id())), |ui| {
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             for (label, param, initial) in [("Height", "h", bx.map(|x| x.h)), ("Width", "w", bx.map(|x| x.w))] {
                 // `param` keeps the field's identity; only the caption follows the language.
                 let label = tl!(label);

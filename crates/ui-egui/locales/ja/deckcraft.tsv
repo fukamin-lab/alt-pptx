@@ -139,7 +139,7 @@
 	Commit Composition	変換中の文字の確定
 	Community Links	コミュニティへのリンク
 	Compare	比較
-	Compare this presentation with a revised copy from Review › Compare.	[校閲] › [比較] で、このプレゼンテーションを変更後のコピーと比較できます。
+	Compare this presentation with a revised copy from Review › Compare.	[レビュー] › [比較] で、このプレゼンテーションを変更後のコピーと比較できます。
 	Compare…	比較…
 	Compress	圧縮
 	Compress Pictures	画像の圧縮
@@ -709,7 +709,9 @@
 	Seconds	秒
 	As:	形式:
 	Slide {n} of {total}	スライド {n} / {total}
-ribbon.tab	Review	校閲
+	Page Layout	ページ レイアウト
+	Media Playback	メディアの再生
+	Media Options	メディアのオプション
 	Black Pen	黒ペン
 	Red Pen	赤ペン
 	Blue Pen	青ペン

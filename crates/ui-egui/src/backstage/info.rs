@@ -3,9 +3,7 @@ use crate::app::files::SaveOutcome;
 use craft::behavior::ColumnWidth;
 use craft::theme::variant::Tone;
 use craft::ui::buttons::{Arrangement, Button, Link};
-use craft::ui::contract::{
-    Bind, BodyCx, Entry, FieldLayout, Gap, LabelGap, LabelScheme, Props as _, Show as _, ShowContainer as _, Sizing, WrapWidth,
-};
+use craft::ui::contract::{Bind, BodyCx, Entry, FieldLayout, Gap, LabelGap, LabelScheme, Props as _, Show as _, ShowContainer as _, WrapWidth};
 use craft::ui::display::{Picture, Shade, Text};
 use craft::ui::form::{Field, FieldGroup};
 use craft::ui::layout::CellAlign;
@@ -227,14 +225,6 @@ pub(super) fn about(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>) {
                 [("Join our community on Discord", alt_pptx_engine::links::DISCORD), ("Source on GitHub", alt_pptx_engine::links::GITHUB)]
             {
                 Link::new(tl!(label)).url(url).show(ui);
-            }
-        });
-        Stack::new().sizing(Sizing::Content).show(ui, |ui, _| {
-            Text::new(tl!("Appearance")).role(TypeRole::Heading).show(ui);
-            let dark = app.ui.brightness == crate::state::Brightness::Dark;
-            let entries = [Entry::new(false, "Light"), Entry::new(true, "Dark")];
-            if let Some(on) = Select::new(tl!("Appearance"), Bind::given(dark), &entries).show(ui).value() {
-                let _ = app.run("view.dark", json!({"on": on}));
             }
         });
     });

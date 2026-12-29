@@ -1,5 +1,4 @@
 use super::{Icon, SlideApp};
-use crate::state;
 use craft::keymap::CommandRef;
 use craft::menu::ribbon::{RibbonGroup, RibbonRow};
 use craft::ui::buttons::{Arrangement, Button, SplitButton, SplitMenu, ToggleButton};
@@ -44,7 +43,7 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         }
     });
     row.group(RibbonGroup::new("show", tl!("Show"), Icon::Gridlines.id().into()), |ui| {
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             Checkbox::new(Bind::given(app.ui.ruler)).command("view.ruler").label(tl!("Ruler")).show(ui);
             Checkbox::new(Bind::given(app.ui.gridlines)).command("view.gridlines").label(tl!("Gridlines")).show(ui);
             Checkbox::new(Bind::given(app.ui.guides)).command("view.guides").label(tl!("Guides")).show(ui);
@@ -92,12 +91,6 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("appearance", tl!("Appearance"), Icon::Palette.id().into()), |ui| {
         ToggleButton::command("view.grayscale").icon(Icon::Grayscale.id()).arrangement(Arrangement::Stacked).show(ui);
-        let dark = app.ui.brightness == state::Brightness::Dark;
-        ToggleButton::new(crate::i18n::t_flat("Dark Mode"), Bind::given(dark))
-            .command("view.dark")
-            .icon(Icon::Palette.id())
-            .arrangement(Arrangement::Stacked)
-            .show(ui);
     });
 }
 
@@ -120,7 +113,7 @@ pub(super) fn zoom_menu(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
         Text::new(if app.insert_zoom.kind == 1 { "The presentation has no sections. Add one with Home › Section." } else { "No slides." }).show(ui);
     }
     egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             for (i, label) in items.iter().enumerate() {
                 let was = app.insert_zoom.picked.contains(&i);
                 let mut on = was;

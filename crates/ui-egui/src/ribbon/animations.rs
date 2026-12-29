@@ -203,7 +203,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .unwrap_or("")
             .to_string();
         // Start, Duration and Delay stand in three rows, as the old ribbon stacked them.
-        Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref(), &starts, &start));
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| timing(app, ui, cur.as_ref(), &starts, &start));
     });
 }
 

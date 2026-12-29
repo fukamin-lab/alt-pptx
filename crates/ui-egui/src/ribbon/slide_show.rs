@@ -52,7 +52,7 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
     });
     row.group(RibbonGroup::new("slideShow.options", tl!("Show Options"), Icon::SetUpShow.id().into()), |ui| {
-        Stack::new().show(ui, |ui, _| {
+        Stack::new().gap(craft::ui::contract::Gap::None).show(ui, |ui, _| {
             let timings = app.session.active().is_none_or(|d| d.doc.show.use_timings);
             let output = Checkbox::new(Bind::given(timings)).label(tl!("Use Timings")).show(ui);
             if let Some(value) = output.events.committed() {

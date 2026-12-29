@@ -106,6 +106,7 @@ fn slides(app: &mut SlideApp, ui: &mut Ui) {
         })),
     )
     .label(Word::plain(tl!("New Slide")))
+    .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", crate::i18n::t_flat("New Slide").as_str())]))
     .icon(Icon::NewSlide.id())
     .arrangement(Arrangement::Stacked)
     .show(ui);
@@ -131,6 +132,7 @@ fn slides(app: &mut SlideApp, ui: &mut Ui) {
             MenuItem::command("section.removeAll").label(Word::plain(tl!("Remove All Sections"))).show(ui);
         });
     });
+    Button::command("slide.delete").label(tl!("Delete Slide")).icon(Icon::DeleteSlide.id()).arrangement(Arrangement::Stacked).show(ui);
 }
 
 fn font(app: &mut SlideApp, ui: &mut Ui, state: &Value) {
@@ -448,9 +450,9 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     }
     let state = fmt_state(app);
     row.group(RibbonGroup::new("home.clipboard", Word::plain(tl!("Clipboard")), Icon::Paste.id().into()), |ui| clipboard(app, ui));
-    row.group(RibbonGroup::new("home.slides", Word::plain(tl!("Slides")), Icon::NewSlide.id().into()), |ui| slides(app, ui));
     row.group(RibbonGroup::new("home.font", Word::plain(tl!("Font")), Icon::Fonts.id().into()), |ui| font(app, ui, &state));
     row.group(RibbonGroup::new("home.paragraph", Word::plain(tl!("Paragraph")), Icon::AlignLeft.id().into()), |ui| paragraph(app, ui));
+    row.group(RibbonGroup::new("home.slides", Word::plain(tl!("Slides")), Icon::NewSlide.id().into()), |ui| slides(app, ui));
     row.group(RibbonGroup::new("home.picture", Word::plain(tl!("Picture")), Icon::Picture.id().into()), |ui| {
         Button::command("app.insertPictureDialog")
             .label(Word::plain(tl!("Picture")))

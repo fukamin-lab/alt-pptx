@@ -1,4 +1,4 @@
-use super::galleries::{Fl, kurbo_flatten, layout_gallery, shapes_gallery};
+use super::galleries::{Fl, kurbo_flatten, shapes_gallery};
 use super::view::zoom_menu;
 use super::{Icon, SlideApp, states};
 use alt_pptx_engine::ToolKind;
@@ -37,13 +37,6 @@ fn photo_album_button(app: &mut SlideApp, ui: &mut Ui) {
 
 /// Opens the groups for inserting slide content.
 pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("slides", tl!("Slides"), Icon::NewSlide.id().into()), |ui| {
-        SplitButton::<()>::command("slide.new", SplitMenu::Body(Box::new(|ui, cx| layout_gallery(app, ui, cx, "slide.new"))))
-            .icon(Icon::NewSlide.id())
-            .arrangement(Arrangement::Stacked)
-            .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", crate::i18n::t_flat("New Slide").as_str())]))
-            .show(ui);
-    });
     row.group(RibbonGroup::new("tables", tl!("Tables"), Icon::Table.id().into()), |ui| {
         let button = Button::new(tl!("Table"))
             .icon(Icon::Table.id())
