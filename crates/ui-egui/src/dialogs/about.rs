@@ -18,7 +18,7 @@ fn about_info() -> AboutInfo {
     )
     .mark(AboutImage::svg(crate::flavor::app_name(), include_bytes!("../../../../assets/app-icon/alt-pptx-mark.svg")))
     .community(AboutLink::new(tl!("Join our community on Discord"), links::DISCORD))
-    .links([AboutLink::new("getartcraft.com/apps/alt-pptx", links::APP_PAGE), AboutLink::new("Source on GitHub", links::GITHUB)])
+    .links([AboutLink::new("getartcraft.com/apps/alt-pptx", links::APP_PAGE), AboutLink::new(tl!("Source on GitHub"), links::GITHUB)])
     .built_with(tl!("MIT OR Apache-2.0 · © 2026 ArtCraft Team and the Alt-Pptx contributors"))
 }
 

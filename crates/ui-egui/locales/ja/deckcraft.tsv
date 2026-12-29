@@ -18,7 +18,7 @@
 	A+	A+
 	A-	A-
 	AaBbCcDd	AaBbCcDd
-	About Alt-Pptx	Alt-Pptx について
+	About Alt-Pptx	Alt-Pptx のバージョン情報
 	Accept All	すべて承諾
 	Accept Revision	変更の承諾
 	Accessibility Checker	アクセシビリティ チェック
@@ -45,7 +45,7 @@
 	Advanced Animation	アニメーションの詳細設定
 	After	経過後
 	After Previous	直前の動作の後
-	After:	後:
+	After:	自動的に切り替え:
 	Agents use Alt-Pptx without a window. The ArtCraft Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on.	エージェントはウィンドウを開かずに Alt-Pptx を使います。スイートの AI-MCP フラグがオンのときは、ArtCraft Launcher の [設定] › [AI エージェント] のスイッチで、開いているウィンドウの操作を許可できます。
 	Album theme	アルバムのテーマ
 	Align	配置
@@ -139,7 +139,7 @@
 	Commit Composition	変換中の文字の確定
 	Community Links	コミュニティへのリンク
 	Compare	比較
-	Compare this presentation with a revised copy from Review › Compare.	[レビュー] › [比較] で、このプレゼンテーションを変更後のコピーと比較できます。
+	Compare this presentation with a revised copy from Review › Compare.	[校閲] › [比較] で、このプレゼンテーションを変更後のコピーと比較できます。
 	Compare…	比較…
 	Compress	圧縮
 	Compress Pictures	画像の圧縮
@@ -168,7 +168,7 @@
 	Customize Colors…	色のユーザー設定…
 	Customize Fonts…	フォントのユーザー設定…
 	Customize Quick Access Toolbar	クイック アクセス ツールバーのユーザー設定
-	Dark appearance	ダーク表示
+	Dark appearance	ダーク モード
 	Dash	破線の種類
 	Dashes	破線の種類
 	Date and Time	日付と時刻
@@ -396,7 +396,7 @@
 	On Click	クリック時
 	On Click Of	次のクリック時
 	On Click of… (none)	クリックで開始する対象… (なし)
-	On Mouse Click	マウスのクリック時
+	On Mouse Click	クリック時
 	Open another window on this presentation	このプレゼンテーションを別のウィンドウでも開く
 	Open Data	データを開く
 	Open Dialog	ダイアログを開く
@@ -436,8 +436,8 @@
 	Pictures in album	アルバム内の画像
 	Placeholders	プレースホルダー
 	Play	再生
-	Play from Current Slide	現在のスライドから再生
-	Play from Start	最初から再生
+	Play from Current Slide	現在のスライドから
+	Play from Start	最初から
 	Play Narrations	ナレーションの再生
 	Play this slide's animations on the canvas	このスライドのアニメーションを編集領域で再生
 	Play this slide's transition	このスライドの画面切り替えを再生
@@ -450,8 +450,8 @@
 	Position and Size	位置とサイズ
 	Position Objects	オブジェクトの位置
 	Poster Frame	表紙画像
-	Preferences	環境設定
-	Preferences…	環境設定…
+	Preferences	オプション
+	Preferences…	オプション…
 	  Present  	発表
 	Presentations	プレゼンテーション
 	Presentations and slide shows, rebuilt from scratch in pure Rust.	プレゼンテーションとスライド ショーのためのアプリです。すべて Rust で一から作り直しました。
@@ -709,3 +709,73 @@
 	Seconds	秒
 	As:	形式:
 	Slide {n} of {total}	スライド {n} / {total}
+ribbon.tab	Review	校閲
+	Black Pen	黒ペン
+	Red Pen	赤ペン
+	Blue Pen	青ペン
+	Pencil	鉛筆
+	Highlighter	蛍光ペン
+	Ink to Text	インクをテキストに変換
+	Ink to Math	インクを数式に変換
+	Rehearse	リハーサル
+	Show Options	スライド ショーのオプション
+	Presentation Views	プレゼンテーションの表示
+	[No Sound]	[サウンドなし]
+	[Stop Previous Sound]	[前のサウンドを停止]
+	Delay	遅延
+transition	Morph	変形
+	Fade	フェード
+transition	Push	プッシュ
+	Wipe	ワイプ
+	Split	スプリット
+transition	Reveal	リビール
+transition	Cut	カット
+transition	Random Bars	ランダム ストライプ
+transition	Shape	図形
+transition	Uncover	アンカバー
+transition	Cover	カバー
+animation	Appear	アピール
+animation	Fly In	スライドイン
+animation	Float In	フロートイン
+animation	Pulse	パルス
+animation	Spin	スピン
+animation	Grow/Shrink	拡大/縮小
+animation	Fly Out	スライドアウト
+animation	Lines	直線
+	Find what:	検索する文字列:
+	Replace with:	置換後の文字列:
+	Match case	大文字と小文字を区別する
+	Find whole words only	完全に一致する単語だけを検索する
+	Replace All	すべて置換
+	Widescreen (16:9)	ワイド画面 (16:9)
+	Standard (4:3)	標準 (4:3)
+	Custom	ユーザー設定
+	AI Integrations	AI 連携
+	Source on GitHub	GitHub でソース コードを表示
+	About {app}	{app} のバージョン情報
+	About	バージョン情報
+	Insert Hyperlink	ハイパーリンクの挿入
+	Link to:	リンク先:
+	Existing File or Web Page	ファイル、Web ページ
+	E-mail Address	電子メール アドレス
+	Place in This Document	このドキュメント内
+	ScreenTip:	ヒント:
+	Indentation	インデント
+	Before text	テキストの前
+	After text	テキストの後
+	Special	最初の行
+	By	幅
+	Spacing before	段落前
+	Spacing after	段落後
+	Line spacing	行間
+	Single	1 行
+	At	間隔
+	Sample Text	サンプル テキスト
+	Width (in):	幅 (インチ):
+	Height (in):	高さ (インチ):
+	Width (cm):	幅 (cm):
+	Height (cm):	高さ (cm):
+	Width (pt):	幅 (pt):
+	Height (pt):	高さ (pt):
+	Width (px):	幅 (px):
+	Height (px):	高さ (px):
