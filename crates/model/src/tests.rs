@@ -32,9 +32,16 @@ fn placeholder_inherits_position_and_styles() {
     let lvl = resolve::level_style(&ctx, title, 0);
     assert_eq!(lvl.run.size, Some(60.0)); // layout overrides the master's 44
     assert_eq!(lvl.para.align, Some(text::Align::Center));
-    assert_eq!(resolve::font_family(&ctx, &lvl.run), "Inter");
+    assert_eq!(resolve::font_family(&ctx, &lvl.run), "Meiryo UI");
     let body = resolve::body(&ctx, title);
     assert_eq!(body.anchor, Some(text::Anchor::Bottom));
+}
+
+#[test]
+fn explicit_theme_keeps_its_own_fonts() {
+    let theme = Theme::default();
+    let p = defaults::new_presentation(Some(theme.clone()));
+    assert_eq!(p.masters[0].theme.fonts, theme.fonts);
 }
 
 #[test]
@@ -47,6 +54,13 @@ fn body_levels_from_master() {
     assert_eq!(body.ph_type(), Some(PhType::Obj));
     let l0 = resolve::level_style(&ctx, body, 0);
     let l1 = resolve::level_style(&ctx, body, 1);
+    let heading = resolve::level_style(&ctx, &s.shapes[0], 0);
+    for level in [&heading, &l0, &l1] {
+        assert_eq!(resolve::font_family(&ctx, &level.run), "Meiryo UI");
+    }
+    for slot in ["+mj-ea", "+mn-ea"] {
+        assert_eq!(p.masters[0].theme.font(slot), "Meiryo UI");
+    }
     assert_eq!(l0.run.size, Some(28.0));
     assert_eq!(l1.run.size, Some(24.0));
     assert!(matches!(l0.para.bullet, Some(text::Bullet::Char { .. })));

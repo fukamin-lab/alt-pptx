@@ -114,7 +114,7 @@ fn new(s: &mut Session, p: &Value) -> Result<Value> {
         let chosen = crate::templates::find(name).map(|t| t.name);
         (doc, chosen)
     } else {
-        let theme = theme_name.and_then(theme_named).unwrap_or_default();
+        let theme = theme_name.and_then(theme_named).unwrap_or_else(defaults::new_document_theme);
         (defaults::blank_presentation(size, theme, !bool_or(p, "blank", false)), None)
     };
     let slides = doc.slides.len();

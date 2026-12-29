@@ -487,9 +487,22 @@ fn body_with_ph(mut s: Shape, kind: PhType) -> Shape {
     s
 }
 
+/// Only untitled presentations use this scheme. Imported decks and explicit themes
+/// retain their own fonts, including when slides are added to them.
+pub fn new_document_theme() -> Theme {
+    let mut theme = Theme::default();
+    let family = "Meiryo UI";
+    theme.fonts.name = family.into();
+    for set in [&mut theme.fonts.major, &mut theme.fonts.minor] {
+        set.latin = family.into();
+        set.ea = family.into();
+    }
+    theme
+}
+
 /// A new presentation with one title slide.
 pub fn new_presentation(theme: Option<Theme>) -> Presentation {
-    blank_presentation(WIDE, theme.unwrap_or_default(), true)
+    blank_presentation(WIDE, theme.unwrap_or_else(new_document_theme), true)
 }
 
 pub fn blank_presentation(size: Size, theme: Theme, title_slide: bool) -> Presentation {
