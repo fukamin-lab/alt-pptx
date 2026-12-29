@@ -1563,13 +1563,13 @@ mod font_dir_tests {
         let catalog = Arc::new(Catalog::new(env.clone()).with_font_service(false));
         catalog.set_confined_dirs(vec![env.root]);
         let db = FontDb::with_catalog(catalog.clone(), CatalogScope::Isolated);
-        assert!(!db.has_family("Alt-Pptx Legacy"));
-        let missing = db.face("Alt-Pptx Legacy", "Regular");
+        assert!(!db.has_family("DeckCraft Legacy"));
+        let missing = db.face("DeckCraft Legacy", "Regular");
         std::fs::create_dir_all(directory).unwrap();
         let file = directory.join("regular.ttf");
         std::fs::write(&file, include_bytes!("../tests/fixtures/legacy-regular.ttf")).unwrap();
         db.load_system_fonts();
-        let (info, _) = catalog.resolve("Alt-Pptx Legacy", "Regular").unwrap();
+        let (info, _) = catalog.resolve("DeckCraft Legacy", "Regular").unwrap();
         assert!(db.families().contains(&info.family));
         let face = db.face(&info.family, &info.style);
         assert_ne!(face.family, missing.family);
@@ -1589,10 +1589,10 @@ mod font_dir_tests {
         let catalog = Arc::new(Catalog::new(FontEnv { os: Os::None, ..FontEnv::default() }).with_font_service(false));
         let db = FontDb::with_catalog(catalog.clone(), CatalogScope::Isolated);
         let bytes = include_bytes!("../tests/fixtures/legacy-semibold.ttf");
-        assert!(catalog.family("Alt-Pptx Legacy Semibold").is_none());
+        assert!(catalog.family("DeckCraft Legacy Semibold").is_none());
         assert!(db.add_font(bytes.to_vec()) > 0);
-        let (info, _) = catalog.resolve("Alt-Pptx Legacy Semibold", "Regular").unwrap();
-        let face = db.face("Alt-Pptx Legacy Semibold", "Regular");
+        let (info, _) = catalog.resolve("DeckCraft Legacy Semibold", "Regular").unwrap();
+        let face = db.face("DeckCraft Legacy Semibold", "Regular");
         assert_eq!(face.family, info.family);
         assert_eq!(face.style, info.style);
         let before = catalog.faces().len();
@@ -1605,7 +1605,7 @@ mod font_dir_tests {
     fn catalogue_added_bytes_resolve_without_a_directory_scan() {
         let catalog = Arc::new(Catalog::new(FontEnv { os: Os::None, ..FontEnv::default() }).with_font_service(false));
         let db = FontDb::with_catalog(catalog.clone(), CatalogScope::Isolated);
-        let family = "Alt-Pptx Legacy";
+        let family = "DeckCraft Legacy";
         let missing = db.face(family, "Regular");
         let infos = catalog.add_bytes(include_bytes!("../tests/fixtures/legacy-regular.ttf").to_vec(), Source::User, &Limits::default()).unwrap();
         let resolved = db.face(family, "Regular");
@@ -1741,11 +1741,11 @@ mod font_dir_tests {
         let catalog = Arc::new(Catalog::new(env).with_font_service(false));
         catalog.set_confined_dirs(vec![root.clone()]);
         let db = FontDb::with_catalog(catalog.clone(), CatalogScope::Isolated);
-        assert!(!db.has_family("Alt-Pptx Legacy"));
-        let missing = db.face("Alt-Pptx Legacy", "Regular");
+        assert!(!db.has_family("DeckCraft Legacy"));
+        let missing = db.face("DeckCraft Legacy", "Regular");
         std::fs::write(&file, conf).unwrap();
         db.load_system_fonts();
-        let (info, _) = catalog.resolve("Alt-Pptx Legacy", "Regular").unwrap();
+        let (info, _) = catalog.resolve("DeckCraft Legacy", "Regular").unwrap();
         let face = db.face(&info.family, &info.style);
         assert_ne!(face.family, missing.family);
         assert_eq!(face.family, info.family);
@@ -1787,7 +1787,7 @@ mod fallback_coverage_tests {
             // The CC0 fixture maps only A. Give it an equal-length name and optionally move
             // that one format-4 segment to B (end, sentinel, pad, start, sentinel, glyph delta).
             let mut bytes = include_bytes!("../tests/fixtures/legacy-regular.ttf").to_vec();
-            let (old, new) = (utf16("Alt-Pptx Legacy"), utf16(family));
+            let (old, new) = (utf16("DeckCraft Legacy"), utf16(family));
             while let Some(start) = bytes.windows(old.len()).position(|name| name == old) {
                 bytes[start..start + old.len()].copy_from_slice(&new);
             }

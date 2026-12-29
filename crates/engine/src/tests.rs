@@ -2430,18 +2430,18 @@ fn an_embedded_face_is_used_when_the_machine_lacks_it() {
     let mut p = alt_pptx_model::Presentation::default();
     let slide = std::sync::Arc::make_mut(&mut p.slides[0]);
     let mut body = alt_pptx_model::text::TextBody::from_text("Hello");
-    body.paragraphs[0].runs[0].props.font = Some("Alt-Pptx Colr Squares".into());
+    body.paragraphs[0].runs[0].props.font = Some("DeckCraft Colr Squares".into());
     slide.shapes[0].text = Some(body);
     let id = p
         .add_media("font1.fntdata", "application/x-fontdata", include_bytes!("../../render/tests/fixtures/colr-squares.ttf").to_vec())
         .expect("media");
-    p.embedded_fonts.push(alt_pptx_model::EmbeddedFont { typeface: "Alt-Pptx Colr Squares".into(), regular: Some(id), ..Default::default() });
+    p.embedded_fonts.push(alt_pptx_model::EmbeddedFont { typeface: "DeckCraft Colr Squares".into(), regular: Some(id), ..Default::default() });
     let data = crate::cmd::base64_encode(&crate::cmd::file::save_bytes(&p, "pptx").unwrap());
     let mut s = Session::with_new();
     let r = s.execute("file.openBytes", &json!({"name": "fonts.pptx", "data": data})).unwrap();
     assert_eq!(r["missingFonts"], json!([]));
     let font = s.doc().unwrap().doc.embedded_fonts.first().unwrap();
-    assert_eq!(font.typeface, "Alt-Pptx Colr Squares");
+    assert_eq!(font.typeface, "DeckCraft Colr Squares");
     assert!(font.regular.is_some());
 }
 
@@ -5672,7 +5672,7 @@ fn spelling_checks_each_run_in_its_language_and_learns_words() {
     crate::spell::install("xx-ONE", crate::spell::Dictionary::parse(b"", b"2\nhello\nworld\n"));
     crate::spell::install("xx-TWO", crate::spell::Dictionary::parse(b"", b"2\nhallo\nwelt\n"));
     let mut s = session();
-    let r = s.execute("shape.insert", &json!({"preset": "rect", "rect": [100, 100, 300, 100], "text": "hello hallo alt-pptx"})).unwrap();
+    let r = s.execute("shape.insert", &json!({"preset": "rect", "rect": [100, 100, 300, 100], "text": "hello hallo deckcraft"})).unwrap();
     let id = alt_pptx_model::ShapeId(r["id"].as_u64().unwrap() as u32);
     // The second word is in another language (as a PPTX run's `lang` gives it).
     s.edit(|doc, _| {
@@ -5698,7 +5698,7 @@ fn spelling_checks_each_run_in_its_language_and_learns_words() {
     assert_eq!(words, vec![("deckcraft".to_string(), "xx-ONE".to_string(), 12)]);
     s.execute("review.addToDictionary", &json!({"word": "deckcraft"})).unwrap();
     assert!(s.execute("review.spelling", &json!({})).unwrap().as_array().unwrap().is_empty());
-    assert_eq!(std::fs::read_to_string(dir.join("user.dic")).unwrap(), "alt-pptx\n");
+    assert_eq!(std::fs::read_to_string(dir.join("user.dic")).unwrap(), "deckcraft\n");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

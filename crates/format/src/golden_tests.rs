@@ -27,7 +27,8 @@ fn media(id: u32, name: &str, content_type: &str, data: &[u8], link: Option<&str
 /// A deck that reaches every kind of package member: stored and deflated media, linked media
 /// without bytes (not written), stored and deflated chart parts, and a non-finite number.
 fn deck() -> Presentation {
-    let mut p = defaults::new_presentation(None);
+    // Use the original fixture theme independently of the new-document font preference.
+    let mut p = defaults::new_presentation(Some(Default::default()));
     let slide = Arc::make_mut(&mut p.slides[0]);
     if let Some(title) = slide.shapes.first_mut() {
         title.text = Some(TextBody::from_text("Golden «deck» ✓"));

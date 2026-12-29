@@ -219,7 +219,17 @@ mod tests {
         let tmp = TempDir::new("lexical");
         let s = spec();
         assert!(matches!(validate_and_prepare_root(Path::new("relative/nightly"), &s), Err(ProfileError::RelativeProfileRoot(_))));
-        assert!(matches!(validate_and_prepare_root(&tmp.path().join("nightly/../escape"), &s), Err(ProfileError::ParentTraversalInProfileRoot(_))));
+        // PathBuf::push normalizes parent components on Windows verbatim paths.
+        let mut raw = tmp.path().as_os_str().to_owned();
+        raw.push(std::path::MAIN_SEPARATOR_STR);
+        raw.push("nightly");
+        raw.push(std::path::MAIN_SEPARATOR_STR);
+        raw.push("..");
+        raw.push(std::path::MAIN_SEPARATOR_STR);
+        raw.push("escape");
+        let path = Path::new(&raw);
+        assert!(path.components().any(|c| c == std::path::Component::ParentDir));
+        assert!(matches!(validate_and_prepare_root(path, &s), Err(ProfileError::ParentTraversalInProfileRoot(_))));
     }
 
     #[cfg(unix)]
