@@ -351,7 +351,10 @@ impl SlideApp {
                 .paste_reads_clipboard(true);
             // PLAN: plan error: InterfaceScale::apply is absent; runtime::frame::set_input applies this root Scale.
             let mut root = self.root.clone().scale(Scale::new(self.ui.ui_scale));
-            let accent = crate::theme::Tokens::for_brightness(self.ui.brightness).accent;
+            let accent = match self.ui.brightness {
+                crate::Brightness::Light => crate::theme::Tokens::light().accent,
+                crate::Brightness::Dark => crate::theme::Tokens::dark().accent,
+            };
             root = root.accent(Some(craft::theme::Rgba::rgb(accent.r(), accent.g(), accent.b())));
             root.mode = match self.ui.brightness {
                 crate::Brightness::Light => craft::theme::ModeChoice::Light,

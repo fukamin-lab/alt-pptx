@@ -27,7 +27,11 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                 ui.shrink_clip_rect(left);
                 let (icon, _) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::hover());
                 ui.painter().rect_filled(icon, 4.0, t.accent);
-                ui.painter().text(icon.center(), egui::Align2::CENTER_CENTER, "P", crate::theme::bold(14.0), t.accent_text);
+                let pen = egui::Stroke::new(2.0, t.accent_text);
+                let stem = icon.center() - egui::vec2(3.0, 5.0);
+                ui.painter().line_segment([stem, stem + egui::vec2(0.0, 11.0)], pen);
+                let bowl = egui::Rect::from_min_size(stem, egui::vec2(7.0, 6.0));
+                ui.painter().rect_stroke(bowl, 2.0, pen, egui::StrokeKind::Middle);
                 super::qat::bar(app, ui);
                 if let Some(name) = &document {
                     let room = ui.available_width();
