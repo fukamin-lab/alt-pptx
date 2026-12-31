@@ -62,12 +62,12 @@ impl Tokens {
             text_field: Color32::from_rgb(0xEB, 0xEB, 0xEB),
             canvas: Color32::from_rgb(0xF0, 0xF0, 0xF0),
             text: Color32::from_rgb(0x24, 0x24, 0x24),
-            text_dim: Color32::from_rgb(0x5C, 0x5C, 0x5C),
+            text_dim: Color32::from_rgb(0x61, 0x61, 0x61),
             text_faint: Color32::from_rgb(0x99, 0x99, 0x99),
             border: Color32::from_rgb(0xD6, 0xD6, 0xD6),
-            separator: Color32::from_rgb(0xE1, 0xE1, 0xE1),
+            separator: Color32::from_rgb(0xE0, 0xE0, 0xE0),
             hover: Color32::from_rgb(0xEB, 0xEB, 0xEB),
-            pressed: Color32::from_rgb(0xDE, 0xDE, 0xDE),
+            pressed: Color32::from_rgb(0xDD, 0xDD, 0xDD),
             selected: Color32::from_rgb(0xE6, 0xE6, 0xE6),
             accent: Color32::from_rgb(0xD9, 0x5A, 0x1A),
             accent_text: Color32::WHITE,
@@ -94,12 +94,12 @@ impl Tokens {
             text_field: Color32::from_rgb(0x2A, 0x2A, 0x2A),
             canvas: Color32::from_rgb(0x1E, 0x1E, 0x1E),
             text: Color32::from_rgb(0xEE, 0xEE, 0xEE),
-            text_dim: Color32::from_rgb(0xBB, 0xBB, 0xBB),
+            text_dim: Color32::from_rgb(0xB0, 0xB0, 0xB0),
             text_faint: Color32::from_rgb(0x88, 0x88, 0x88),
             border: Color32::from_rgb(0xD6, 0xD6, 0xD6),
             separator: Color32::from_rgb(0x48, 0x48, 0x48),
-            hover: Color32::from_rgb(0x40, 0x40, 0x40),
-            pressed: Color32::from_rgb(0x4C, 0x4C, 0x4C),
+            hover: Color32::from_gray(0x42),
+            pressed: Color32::from_rgb(0x4D, 0x4D, 0x4D),
             selected: Color32::from_rgb(0x47, 0x47, 0x47),
             accent: Color32::from_rgb(0xF2, 0x6B, 0x1D),
             accent_text: Color32::WHITE,
@@ -110,10 +110,10 @@ impl Tokens {
             guide: Color32::from_rgb(0xF2, 0x8A, 0x4B),
             caret: Color32::BLACK,
             text_selection: Color32::from_rgba_unmultiplied(0x5A, 0x8F, 0xE0, 90),
-            field_bg: Color32::from_rgb(0x2A, 0x2A, 0x2A),
+            field_bg: Color32::from_gray(0x1F),
             control: Color32::from_rgb(0x2A, 0x2A, 0x2A),
-            control_hover: Color32::from_rgb(0x40, 0x40, 0x40),
-            control_pressed: Color32::from_rgb(0x4C, 0x4C, 0x4C),
+            control_hover: Color32::from_gray(0x42),
+            control_pressed: Color32::from_rgb(0x4D, 0x4D, 0x4D),
             shadow: Color32::from_black_alpha(90),
         }
     }
@@ -132,9 +132,9 @@ impl Tokens {
 pub fn apply(ctx: &egui::Context, t: &Tokens) {
     let mut v = if t.dark { Visuals::dark() } else { Visuals::light() };
     v.panel_fill = t.chrome;
-    v.window_fill = t.card;
+    v.window_fill = if t.dark { Color32::from_gray(0x30) } else { t.card };
     v.extreme_bg_color = t.field_bg;
-    v.text_edit_bg_color = Some(t.text_field);
+    v.text_edit_bg_color = Some(t.field_bg);
     v.faint_bg_color = t.hover;
     v.window_stroke = Stroke::new(1.0, t.card_border);
     v.window_corner_radius = CornerRadius::same(10);
@@ -144,12 +144,13 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
     v.hyperlink_color = t.accent;
     v.override_text_color = Some(t.text);
     for w in [&mut v.widgets.noninteractive, &mut v.widgets.inactive, &mut v.widgets.hovered, &mut v.widgets.active, &mut v.widgets.open] {
-        w.corner_radius = CornerRadius::same(5);
+        w.corner_radius = CornerRadius::same(2);
     }
     v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, t.separator);
     v.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
     v.widgets.inactive.bg_fill = t.control;
     v.widgets.inactive.bg_stroke = Stroke::NONE;
+    v.widgets.hovered.corner_radius = CornerRadius::same(3);
     v.widgets.hovered.weak_bg_fill = t.hover;
     v.widgets.hovered.bg_fill = t.control_hover;
     v.widgets.hovered.bg_stroke = Stroke::NONE;
@@ -157,7 +158,7 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
     v.widgets.active.bg_fill = t.control_pressed;
     v.widgets.open.weak_bg_fill = t.pressed;
     v.window_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 18, spread: 0, color: t.shadow };
-    v.popup_shadow = egui::epaint::Shadow { offset: [0, 3], blur: 12, spread: 0, color: t.shadow };
+    v.popup_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: Color32::from_black_alpha(if t.dark { 90 } else { 40 }) };
     ctx.set_visuals(v);
     ctx.global_style_mut(|s| {
         s.spacing.item_spacing = egui::vec2(6.0, 4.0);

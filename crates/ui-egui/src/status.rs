@@ -71,6 +71,7 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
             controls(app, ui, &env, &words, document);
         })
         .show(ui, |ui, _| {
+            crate::ribbon::metal::liquid_metal(ui, ui.max_rect(), true);
             Text::new(counter.clone()).shade(Shade::Muted).show(ui);
             let link = with_env(
                 ui,

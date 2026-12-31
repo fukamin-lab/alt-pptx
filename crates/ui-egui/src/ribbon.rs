@@ -24,6 +24,7 @@ mod galleries;
 mod home;
 mod insert;
 mod masters;
+pub(crate) mod metal;
 mod picture_format;
 mod playback;
 pub mod qat;
@@ -193,6 +194,9 @@ fn qat_menu(ui: &mut Ui, request: &RibbonMenuRequest, _cx: &mut BodyCx<'_>, item
 
 /// Tab row and the ribbon card.
 pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+    let mut band = ui.available_rect_before_wrap();
+    band.set_height(34.0);
+    metal::soft_band(ui, band, false);
     let current = current_key(app);
     if let TabKey::Tab(id) = current
         && app.ui.tab != id
@@ -204,9 +208,15 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     let qat_items = app.ui.qat.clone();
     let mut pick = None;
     let mut menu = |ui: &mut Ui, request: &RibbonMenuRequest, cx: &mut BodyCx<'_>| qat_menu(ui, request, cx, &qat_items, &mut pick);
+    let actions = [craft::ui::tabs::StripEnd::command(
+        tl!("Comments"),
+        Icon::CommentsBubble.id().into(),
+        craft::keymap::CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})),
+    )];
     let output = Ribbon::new(tl!("Ribbon"), &tabs, Bind::given(current))
         .id(ribbon_id())
-        .look(RibbonLook::new(30, 17).tabs(3).row(24).arrow(10).one_line(8).body(RibbonBody::Card).fit(RibbonFit::Scroll))
+        .trailing(&actions)
+        .look(RibbonLook::new(30, 16).tabs(2).row(24).arrow(10).one_line(8).body(RibbonBody::Card).fit(RibbonFit::Scroll))
         .minimised(Bind::bound(&mut collapsed))
         .context_menu(&mut menu)
         .show(ui, |row, key| match key {

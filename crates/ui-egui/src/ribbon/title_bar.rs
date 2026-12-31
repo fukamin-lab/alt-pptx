@@ -2,36 +2,54 @@
 
 use craft::keymap::CommandRef;
 use craft::theme::Variant;
-use craft::ui::buttons::{Button, IconButton, ToggleButton};
+use craft::ui::buttons::Button;
 use craft::ui::contract::{BodyCx, Props as _, Show as _};
-use craft::ui::shell::{Title, TitleBar, UnsavedMark};
+use craft::ui::shell::TitleBar;
 use serde_json::json;
 
 use crate::SlideApp;
-use crate::icons::Icon;
 
 /// Shows the document title and command bars using the host's window frame.
 pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
-    let text = app.session.active().map(|doc| doc.title().to_string()).unwrap_or_else(|| "Alt-Pptx".into());
-    let dirty = app.session.active().is_some_and(|doc| doc.is_dirty());
-    let title = if dirty { Title::unsaved(text).mark(UnsavedMark::Edited) } else { Title::new(text) };
-    // The bar under the OS frame still carries the document's title, centred.
-    TitleBar::new().title_when_native().show_titled(
+    let document = app.session.active().map(|doc| format!("{}{}", doc.title(), if doc.is_dirty() { " •" } else { "" }));
+    let mut open_search = false;
+    let centre = ui.max_rect().center().x;
+    TitleBar::new().show_fitted(
         ui,
-        title,
-        |ui, _| super::qat::bar(app, ui),
+        |ui, cx| {
+            let t = crate::theme::Tokens::get(ui.ctx());
+            super::metal::liquid_metal(ui, cx.rect, false);
+            let width = (ui.ctx().content_rect().width() * 0.28).clamp(160.0, 320.0);
+            let rect = egui::Rect::from_center_size(egui::pos2(centre, cx.rect.center().y), egui::vec2(width, 26.0));
+            let mut left = cx.rect;
+            left.max.x = (rect.left() - 12.0).max(left.left());
+            ui.scope_builder(egui::UiBuilder::new().max_rect(left), |ui| {
+                ui.shrink_clip_rect(left);
+                let (icon, _) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::hover());
+                ui.painter().rect_filled(icon, 4.0, t.accent);
+                ui.painter().text(icon.center(), egui::Align2::CENTER_CENTER, "P", crate::theme::bold(14.0), t.accent_text);
+                super::qat::bar(app, ui);
+                if let Some(name) = &document {
+                    let room = ui.available_width();
+                    if room >= 40.0 {
+                        ui.add_sized([room, 26.0], egui::Label::new(egui::RichText::new(name).strong()).truncate()).on_hover_text(name);
+                    }
+                }
+            });
+            let search = tl!("Search commands");
+            let response =
+                ui.put(rect, egui::Button::new(egui::RichText::new(search).size(12.5)).fill(t.field_bg).stroke(egui::Stroke::new(1.0, t.border)));
+            let lens = rect.left_center() + egui::vec2(13.0, -1.0);
+            let stroke = egui::Stroke::new(1.4, t.text_dim);
+            ui.painter().circle_stroke(lens, 4.5, stroke);
+            ui.painter().line_segment([lens + egui::vec2(3.2, 3.2), lens + egui::vec2(7.0, 7.0)], stroke);
+            open_search = response.clicked();
+        },
         |ui, _| {
-            ToggleButton::command(CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})))
-                .label(tl!("Comments"))
-                .icon(Icon::CommentsBubble.id())
-                .icon_only()
-                .show(ui);
             Button::command(CommandRef::new("show.fromCurrent")).label(tl!("  Present  ").trim()).variant(Variant::PRIMARY).show(ui);
-            if ui.ctx().content_rect().width() >= 1100.0 {
-                Button::command(CommandRef::new("app.palette")).label(tl!("Search commands")).icon(Icon::Search.id()).show(ui);
-            } else {
-                IconButton::command(Icon::Search.id(), "app.palette").label(tl!("Search commands")).show(ui);
-            }
         },
     );
+    if open_search {
+        let _ = app.run("app.palette", json!({}));
+    }
 }
