@@ -13,12 +13,20 @@ use crate::SlideApp;
 pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
     let document = app.session.active().map(|doc| format!("{}{}", doc.title(), if doc.is_dirty() { " •" } else { "" }));
     let mut open_search = false;
-    let centre = ui.max_rect().center().x;
+    let bar = ui.max_rect();
+    let centre = bar.center().x;
+    let clip = ui.clip_rect();
     TitleBar::new().show_fitted(
         ui,
         |ui, cx| {
             let t = crate::theme::Tokens::get(ui.ctx());
-            super::metal::liquid_metal(ui, cx.rect, false);
+            let mut full = cx.rect;
+            full.min.x = bar.left();
+            full.max.x = bar.right();
+            let leading_clip = ui.clip_rect();
+            ui.set_clip_rect(clip);
+            super::metal::liquid_metal(ui, full, false);
+            ui.set_clip_rect(leading_clip);
             let width = (ui.ctx().content_rect().width() * 0.28).clamp(160.0, 320.0);
             let rect = egui::Rect::from_center_size(egui::pos2(centre, cx.rect.center().y), egui::vec2(width, 26.0));
             let mut left = cx.rect;

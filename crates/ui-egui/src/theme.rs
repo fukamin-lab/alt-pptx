@@ -128,6 +128,34 @@ impl Tokens {
     }
 }
 
+// Craft's card and navigation components have no local palette override. Limit
+// the paint adjustment to the component's own commands on the current layer.
+pub(crate) fn paint_start(ui: &egui::Ui) -> usize {
+    ui.ctx().graphics_mut(|g| g.entry(ui.layer_id()).next_idx().0)
+}
+
+pub(crate) fn visit_paint(ui: &egui::Ui, start: usize, end: usize, mut visit: impl FnMut(&mut egui::Shape)) {
+    fn walk(shape: &mut egui::Shape, visit: &mut impl FnMut(&mut egui::Shape)) {
+        if let egui::Shape::PaintChunk(chunk) = shape {
+            for child in std::sync::Arc::make_mut(chunk) {
+                walk(&mut child.shape, visit);
+            }
+        } else if let egui::Shape::Vec(children) = shape {
+            for child in children {
+                walk(child, visit);
+            }
+        } else {
+            visit(shape);
+        }
+    }
+    ui.ctx().graphics_mut(|g| {
+        let list = g.entry(ui.layer_id());
+        for i in start..end {
+            list.mutate_shape(egui::layers::ShapeIdx(i), |s| walk(&mut s.shape, &mut visit));
+        }
+    });
+}
+
 /// Apply tokens to egui's style.
 pub fn apply(ctx: &egui::Context, t: &Tokens) {
     let mut v = if t.dark { Visuals::dark() } else { Visuals::light() };

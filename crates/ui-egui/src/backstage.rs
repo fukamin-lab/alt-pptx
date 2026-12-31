@@ -327,7 +327,10 @@ pub(crate) fn page(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
         view = view.heading(tl!(bs.page.label()));
     }
     let mut out = Outcome::default();
+    let start = crate::theme::paint_start(ui);
+    let mut end = start;
     let shown = view.show(ui, cx, |ui, cx| {
+        end = crate::theme::paint_start(ui);
         if let Some(message) = app.fresh_status() {
             let _ = Text::new(message.to_owned()).tone(craft::theme::variant::Tone::Accent).show(ui);
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
@@ -348,6 +351,9 @@ pub(crate) fn page(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
             Page::About => about(app, ui, cx),
         }
     });
+    if end > start && !ui.visuals().dark_mode {
+        tint_navigation(ui, start, end);
+    }
     match shown.event {
         Some(BackstageEvent::Show(Nav::Page(page))) => bs.go(page),
         Some(BackstageEvent::Act(nav)) => {
@@ -370,6 +376,44 @@ pub(crate) fn page(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
         }
     } else if app.backstage.is_none() && app.docs_key() == bs.docs {
         app.backstage = Some(bs);
+    }
+}
+
+fn tint_navigation(ui: &Ui, start: usize, end: usize) {
+    use egui::{Color32, Shape};
+    let mut rail = egui::Rect::NOTHING;
+    let mut selected = egui::Rect::NOTHING;
+    crate::theme::visit_paint(ui, start, end, |shape| {
+        if let Shape::Rect(r) = shape {
+            if rail == egui::Rect::NOTHING && r.rect.width() <= 260.0 && r.rect.height() > 100.0 && r.fill.is_opaque() {
+                rail = r.rect;
+                r.fill = Color32::from_rgb(15, 39, 61);
+            } else if rail.contains(r.rect.center()) && r.rect.width() > rail.width() * 0.5 {
+                match r.fill.a() {
+                    46 => {
+                        selected = r.rect;
+                        r.fill = Color32::from_rgb(27, 81, 100);
+                    }
+                    26 => r.fill = Color32::from_white_alpha(24),
+                    _ => {}
+                }
+            }
+        } else if rail.is_positive() && rail.contains(shape.visual_bounding_rect().center()) {
+            let ink = if selected.contains(shape.visual_bounding_rect().center()) && shape.visual_bounding_rect().center().x < rail.left() + 45.0 {
+                Color32::from_rgb(145, 233, 225)
+            } else {
+                Color32::WHITE
+            };
+            if let Shape::Text(text) = shape {
+                text.override_text_color = Some(ink);
+            } else {
+                egui::epaint::shape_transform::adjust_colors(shape, move |c| *c = ink.gamma_multiply(f32::from(c.a()) / 255.0));
+            }
+        }
+    });
+    if selected.is_positive() {
+        let marker = egui::Rect::from_min_max(selected.min + egui::vec2(8., 7.), selected.left_bottom() + egui::vec2(11., -7.));
+        ui.painter().rect_filled(marker, 2., Color32::from_rgb(243, 203, 121));
     }
 }
 

@@ -213,6 +213,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
         Icon::CommentsBubble.id().into(),
         craft::keymap::CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})),
     )];
+    let start = crate::theme::paint_start(ui);
     let output = Ribbon::new(tl!("Ribbon"), &tabs, Bind::given(current))
         .id(ribbon_id())
         .trailing(&actions)
@@ -242,6 +243,20 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
             TabKey::Tab("Notes Master") => notes_master(app, row),
             TabKey::File | TabKey::Tab(_) => {}
         });
+    if !collapsed {
+        let t = crate::theme::Tokens::get(ui.ctx());
+        crate::theme::visit_paint(ui, start, crate::theme::paint_start(ui), |shape| {
+            if let egui::Shape::Rect(r) = shape
+                && r.rect.width() > band.width() * 0.8
+                && r.rect.height() > band.height()
+                && r.fill.is_opaque()
+            {
+                r.fill = t.card;
+                r.stroke = egui::Stroke::new(1.0, t.card_border);
+                r.stroke_kind = egui::StrokeKind::Inside;
+            }
+        });
+    }
     if collapsed != app.ui.ribbon_collapsed {
         app.ui.ribbon_collapsed = collapsed;
     }
